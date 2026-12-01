@@ -1,4 +1,6 @@
 module.exports = {
+  // Webpack handles the CommonJS dependencies imported by TinaCMS during prerendering.
+  transpilePackages: ["tinacms"],
   compiler: {
     styledComponents: true,
   },
