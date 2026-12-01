@@ -20,7 +20,7 @@ function NavList({ data, all }: {data:Themes, all:ThemesConnection}) {
             as="li"
             variant="small"
             className="p-1 font-medium sm:hidden"
-            key={data.header.nav.length +1}  onResize={undefined} onResizeCapture={undefined}        >
+            key={data.header.nav.length +1}  onResize={undefined} onResizeCapture={undefined} onPointerEnterCapture={undefined} onPointerLeaveCapture={undefined} placeholder={undefined}        >
           { all?.edges.map((item, i)=> {
             let t = null 
             item.node.header.nav && item.node.header.nav.map((e)=>{                
@@ -48,7 +48,7 @@ function NavList({ data, all }: {data:Themes, all:ThemesConnection}) {
             as="li"
             variant="small"
             className="p-1 font-medium"
-            key={data.header.name + i}  onResize={undefined} onResizeCapture={undefined}        >
+            key={data.header.name + i}  onResize={undefined} onResizeCapture={undefined} onPointerEnterCapture={undefined} onPointerLeaveCapture={undefined} placeholder={undefined}        >
           <a href={item.href} className={`flex items-center hover ${data._sys.filename} navbar-title`}>
             {item.label}
           </a>
@@ -105,13 +105,13 @@ export const Header = ({ data, title, type, all }: {data:Themes, title:string, t
           </g>
         </svg>
         <div className={`flex flex-col flex-nowrap justify-between w-full ${type ? `h-[90vh]`: `h-[25vh]` }`}>
-          <Navbar className={`mx-auto z-50 px-6 py-3 ${data._sys.filename} bg-transparent`} shadow={false} blurred={false} fullWidth={true} style={openNav ? Style.bgPrimary : Style.bgTransparent} onResize={undefined} onResizeCapture={undefined}>
+          <Navbar className={`mx-auto z-50 px-6 py-3 ${data._sys.filename} bg-transparent`} shadow={false} blurred={false} fullWidth={true} style={openNav ? Style.bgPrimary : Style.bgTransparent} onResize={undefined} onResizeCapture={undefined} onPointerEnterCapture={undefined} onPointerLeaveCapture={undefined} placeholder={undefined}>
             <div className="flex justify-between items-center text-blue-gray-900">
               <Typography
               as="a"
               href="/"
               variant="h6"
-              className="mr-4 cursor-pointer py-1.5" onResize={undefined} onResizeCapture={undefined}              >
+              className="mr-4 cursor-pointer py-1.5" onResize={undefined} onResizeCapture={undefined} onPointerEnterCapture={undefined} onPointerLeaveCapture={undefined} placeholder={undefined}              >
                 <Icon
                 className={`${data._sys.filename} hover`}
                   tinaField={tinaField(data.header, "icon")}
@@ -129,7 +129,7 @@ export const Header = ({ data, title, type, all }: {data:Themes, title:string, t
               className={`ml-auto h-6 w-6 hover hover:bg-transparent focus:bg-transparent active:bg-transparent lg:hidden ${data._sys.filename}`}
               ripple={false}
               onClick={() => setOpenNav(!openNav)}
-              style={Style.secondary} onResize={undefined} onResizeCapture={undefined}              >
+              style={Style.secondary} onResize={undefined} onResizeCapture={undefined} onPointerEnterCapture={undefined} onPointerLeaveCapture={undefined} placeholder={undefined}              >
                 {openNav ? (
                   <HiXMark className="w-6 h-6 hover" strokeWidth={2} />
                 ) : (

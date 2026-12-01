@@ -2,8 +2,13 @@ import { InferGetStaticPropsType } from "next";
 import { HeroFull } from "../components/blocks/heroFull";
 import { Layout } from "../components/layout";
 import client from "../tina/__generated__/client";
-import theme from "@material-tailwind/react/theme";
 import { useTina } from "tinacms/dist/react";
+
+const missingPageText = {
+  type: "text",
+  text: "Oops! It seems there's nothing here, how embarrassing.",
+  children: [],
+};
 
 export default function FourOhFour(  props: InferGetStaticPropsType<typeof getStaticProps>
   ) {
@@ -15,7 +20,13 @@ export default function FourOhFour(  props: InferGetStaticPropsType<typeof getSt
       <HeroFull
         data={{
           headline: "404 – Page Not Found",
-          text: "Oops! It seems there's nothing here, how embarrassing.",
+          text: {
+            type: "root",
+            children: [{
+              type: "p",
+              children: [missingPageText],
+            }],
+          },
           actions: [
             {
               label: "Return Home",

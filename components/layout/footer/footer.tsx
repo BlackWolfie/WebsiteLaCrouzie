@@ -61,7 +61,7 @@ const style = {
                   className="pr-20"
                   containerProps={{
                     className: "min-w-0",
-                  }} onResize={undefined} onResizeCapture={undefined}                />
+                  }} onResize={undefined} onResizeCapture={undefined} onPointerEnterCapture={undefined} onPointerLeaveCapture={undefined} crossOrigin={undefined}                />
                 
                 <p className="hidden">  
                   <input id="f5805" type="checkbox" name="l" checked value="f5805ee6-4b51-4877-ba1b-99a7bd9c00ce" />
@@ -71,7 +71,7 @@ const style = {
                   size="sm"
                   color={email ? "gray" : "blue-gray"}
                   disabled={!email}
-                  className="rounded" onResize={undefined} onResizeCapture={undefined} type="submit">
+                  className="rounded" onResize={undefined} onResizeCapture={undefined} onPointerEnterCapture={undefined} onPointerLeaveCapture={undefined} placeholder={undefined} type="submit">
                   OK
                 </Button>
                 </form>

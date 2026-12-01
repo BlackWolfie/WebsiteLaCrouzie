@@ -1,9 +1,11 @@
 module.exports = {
+  // Webpack handles the CommonJS dependencies imported by TinaCMS during prerendering.
+  transpilePackages: ["tinacms"],
   compiler: {
     styledComponents: true,
   },
   images: {
-    domains: ['assets.tina.io'],
+    remotePatterns: [{ protocol: "https", hostname: "assets.tina.io" }],
   },
   webpack(config) {
     config.module.rules.push({

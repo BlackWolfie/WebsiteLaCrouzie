@@ -13,7 +13,7 @@ export const GalleryWithCarousel= ({ data, theme }: { data: PageBlocksCarousel, 
         width="xlarge"
         id={data.id }
       >
-        <Carousel loop={true} autoplay={data.autoplay} className="rounded-xl" onResize={undefined} onResizeCapture={undefined}>
+        <Carousel loop={true} autoplay={data.autoplay} className="rounded-xl" onResize={undefined} onResizeCapture={undefined} onPointerEnterCapture={undefined} onPointerLeaveCapture={undefined} placeholder={undefined}>
         { data.carousel && data.carousel.map((item,i)=>{
             return(
                 <img
