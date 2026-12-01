@@ -3,7 +3,7 @@ module.exports = {
     styledComponents: true,
   },
   images: {
-    domains: ['assets.tina.io'],
+    remotePatterns: [{ protocol: "https", hostname: "assets.tina.io" }],
   },
   webpack(config) {
     config.module.rules.push({

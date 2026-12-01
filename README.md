@@ -1,58 +1,27 @@
-# Tina Starter 🦙
+# La Crouzié
 
-![tina-cloud-starter-demo](https://user-images.githubusercontent.com/103008/130587027-995ccc45-a852-4f90-b658-13e8e0517339.gif)
+Site de La Crouzié sous Next.js et TinaCMS. Les contenus Markdown, MDX et JSON sont dans `content/`, et les médias dans `public/uploads/`.
 
-This Next.js starter is powered by [TinaCMS](https://app.tina.io) for you and your team to visually live edit the structured content of your website. ✨
+## Démarrage local
 
-The content is managed through Markdown and JSON files stored in your GitHub repository, and queried through Tina GraphQL API.
+Avec Node.js 22 ou 24 et Yarn 1.22.22 :
 
-### Features
-
-- [Tina Headless CMS](https://app.tina.io) for authentication, content modeling, visual editing and team management.
-- [Vercel](https://vercel.com) deployment to visually edit your site from the `/admin` route.
-- Local development workflow from the filesystem with a local GraqhQL server.
-
-## Requirements
-
-- Git, [Node.js Active LTS](https://nodejs.org/en/about/releases/), Yarn installed for local development.
-- A [TinaCMS](https://app.tina.io) account for live editing.
-
-## Local Development
-
-Install the project's dependencies:
-
-```
-yarn install
-```
-
-Run the project locally:
-
-```
+```bash
+yarn install --frozen-lockfile
 yarn dev
 ```
 
-### Local URLs
+Le site est disponible sur <http://localhost:3000> et son éditeur local sur <http://localhost:3000/admin>. L’éditeur utilise les fichiers du dépôt en développement. Pour vérifier le build avec ces mêmes fichiers et sans accès à TinaCloud, exécuter `yarn build-local`.
 
-- http://localhost:3000 : browse the website
-- http://localhost:3000/admin : connect to Tina Cloud and go in edit mode
-- http://localhost:3000/exit-admin : log out of Tina Cloud
-- http://localhost:4001/altair/ : GraphQL playground to test queries and browse the API documentation
+## Déploiement Netlify et édition TinaCloud
 
-### Building the Starter Locally (Using the hosted content API)
+La migration reprend les versions de [tina-nextjs-starter](https://github.com/tinacms/tina-nextjs-starter/tree/6a0e6d7) en conservant le routeur Pages de La Crouzié. TinaCMS gère directement la connexion WorkOS via TinaCloud.
 
-Replace the `.env.example`, with `.env`
+1. Dans le projet La Crouzié sur [TinaCloud](https://app.tina.io), vérifier la connexion GitHub au dépôt et l’indexation de `main`. Vérifier que les éditeurs ont accès au projet.
+2. Configurer Node.js 22 dans Netlify. Ajouter `NEXT_PUBLIC_TINA_CLIENT_ID` et le jeton de lecture `TINA_TOKEN` depuis le projet TinaCloud aux variables de build. `NEXT_PUBLIC_TINA_BRANCH` est facultative et permet de choisir explicitement la branche de contenu.
+3. Déployer avec `yarn build`, puis tester la connexion sur <https://lacrouzie.fr/admin>. Pour une prévisualisation, vérifier que la branche de contenu choisie existe et qu’elle est indexée dans TinaCloud.
 
-```
-NEXT_PUBLIC_TINA_CLIENT_ID=<get this from the project you create at app.tina.io>
-TINA_TOKEN=<get this from the project you create at app.tina.io>
-NEXT_PUBLIC_TINA_BRANCH=<Specify the branch with Tina configured>
-```
-
-Build the project:
-
-```bash
-yarn build
-```
+Pour reproduire le build de production en local, copier `.env.example` dans `.env`, renseigner les variables du projet, puis lancer `yarn build`.
 
 ## Getting Help
 

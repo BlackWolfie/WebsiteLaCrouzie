@@ -1,5 +1,5 @@
 import * as React from "react";
-import { wrapFieldsWithMeta } from "tinacms";
+import { wrapFieldsWithMeta, type TinaField } from "tinacms";
 
 export const colorOptions = [
   "blue",
@@ -14,7 +14,7 @@ export const colorOptions = [
   "black"
 ];
 
-export const ColorPickerInput = wrapFieldsWithMeta(({ input }) => {
+const ColorPicker = wrapFieldsWithMeta(({ input }) => {
   const inputClasses = {
     blue: "bg-blue-500 border-blue-600",
     teal: "bg-teal-500 border-teal-600",
@@ -52,3 +52,8 @@ export const ColorPickerInput = wrapFieldsWithMeta(({ input }) => {
     </>
   );
 });
+
+// Tina passes the form context at runtime, but omits it from the schema callback type.
+type StringField = Exclude<Extract<TinaField, { type: "string" }>, { list: true }>;
+type StringFieldComponent = Exclude<NonNullable<StringField["ui"]>["component"], string>;
+export const ColorPickerInput = ColorPicker as unknown as StringFieldComponent;
